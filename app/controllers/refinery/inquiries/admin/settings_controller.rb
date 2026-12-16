@@ -3,6 +3,9 @@ module Refinery
     module Admin
       class SettingsController < Refinery::AdminController
 
+        # Core stores the location after `index`, which this controller lacks;
+        # Rails 7.1+ raises for callbacks naming missing actions.
+        skip_after_action :store_location?, raise: false
         before_action :find_setting, :only => [:edit, :update]
         after_action :save_subject_for_confirmation, :save_flash_notice,
           :save_message_for_confirmation, :save_notification_recipients, :only => :update

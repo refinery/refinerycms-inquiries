@@ -15,15 +15,9 @@ Gem::Specification.new do |s|
   s.test_files      = `git ls-files -- spec/*`.split("\n")
 
   s.add_dependency  'refinerycms-core',     '~> 4.1'
-  s.add_dependency 'rails', '~>6.1'
   s.add_dependency  'mobility'
   s.add_dependency  'refinerycms-settings', '~> 4.0'
   s.add_dependency  'filters_spam',         '~> 0.2'
-  s.add_dependency  'actionmailer',        ['>= 5.1.0', '< 7']
+  s.add_dependency  'actionmailer',        ['>= 6.1', '< 9']
   s.add_dependency  'httpclient'
-
-  s.cert_chain      = [File.expand_path("../certs/parndt.pem", __FILE__)]
-  if $0 =~ /gem\z/ && ARGV.include?("build") && ARGV.include?(__FILE__)
-    s.signing_key = File.expand_path("~/.ssh/gem-private_key.pem")
-  end
 end

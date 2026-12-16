@@ -7,18 +7,15 @@ ENGINE_RAILS_ROOT = File.join(File.dirname(__FILE__), '../') unless defined?(ENG
 # Configure Rails Environment
 ENV["RAILS_ENV"] ||= 'test'
 
-if ENV['TRAVIS']
-  require 'coveralls'
-  Coveralls.wear!
-end
-
 require File.expand_path("../dummy/config/environment", __FILE__)
 
 require 'rspec/rails'
 require 'capybara/rspec'
-require 'webdrivers/chromedriver'
-require 'falcon/capybara'
-Capybara.server = :falcon
+
+# Firefox, as refinerycms itself uses: Capybara 3.40 resets Chrome sessions
+# with a CDP call current Chrome rejects ("* is not a valid URL").
+ENV['SE_AVOID_STATS'] = 'true'
+Capybara.server = :puma, { Silent: true }
 
 if ENV['RETRY_COUNT']
   require 'rspec/retry'
@@ -62,7 +59,7 @@ RSpec.configure do |config|
   end
 
   config.before(:each, type: :system, js: true) do
-    driven_by :selenium, using: :headless_chrome, screen_size: [1400, 1080]
+    driven_by :selenium, using: :headless_firefox, screen_size: [1400, 1080]
   end
   config.raise_errors_for_deprecations!
   unless ENV['FULL_BACKTRACE']

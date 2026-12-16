@@ -11,7 +11,8 @@
 <%=raw t('.email') %>: <%= @inquiry.email %>
 <%=raw t('.phone') %>: <%= @inquiry.phone %>
 <%=raw t('.message') %>:
-<%=raw strip_tags(@inquiry.message) %>
+<%# A plain-text email: strip any markup, but keep characters as typed. -%>
+<%=raw CGI.unescapeHTML(strip_tags(@inquiry.message)) %>
 
 <%=raw t('.inquiry_ends') %>
 
